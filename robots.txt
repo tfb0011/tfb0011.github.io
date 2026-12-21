@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oahu-guessr.pages.dev/sitemap.xml
