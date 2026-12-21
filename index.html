@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname==='tfb0011.github.io')location.replace('https://oahu-guessr.pages.dev/'+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b2324">
 <title>Oahu Guessr</title>
@@ -9,6 +10,9 @@
 <meta property="og:title" content="Oahu Guessr">
 <meta property="og:description" content="Get dropped somewhere on Oʻahu and guess where you are. Free, 5 rounds, random locations.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://oahu-guessr.pages.dev/">
+<link rel="canonical" href="https://oahu-guessr.pages.dev/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Oahu Guessr","alternateName":["オアフ・ゲッサー","Oʻahu GeoGuessr"],"url":"https://oahu-guessr.pages.dev/","description":"A free GeoGuessr-style geography game set only on Oʻahu, Hawaiʻi. オアフ島限定のジオゲッサー風ゲーム。","genre":"Geography game","gamePlatform":"Web browser","applicationCategory":"Game","inLanguage":["en","ja"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -94,6 +98,17 @@ body.menu #menu{display:block}
  .seg button{min-height:44px;padding:0 12px;font-size:14px}
 }
 </style>
+<style>
+#about{max-width:1240px;margin:0 auto;padding:8px 24px 40px;display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:14px;line-height:1.7}
+#about article{background:rgba(9,30,31,.6);border:1px solid rgba(246,237,220,.1);border-radius:16px;padding:16px 18px}
+#about h2{font:400 24px/1.1 var(--disp);margin:0 0 8px;color:#fff}
+#about h3{font:700 14px/1.4 "Zen Maru Gothic",sans-serif;margin:10px 0 4px;color:var(--sun)}
+#about p,#about ul{margin:0 0 6px;opacity:.88}
+#about ul{padding-left:1.2em}
+#about footer{grid-column:1/-1;font-size:12px;opacity:.55}
+@media(max-width:860px){#about{grid-template-columns:1fr}}
+@media(max-width:700px){#about{padding:0 16px calc(28px + env(safe-area-inset-bottom))}}
+</style>
 <section id="menu" aria-label="Menu">
   <div id="langSw" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ja">日本語</button></div>
   <div class="wrap">
@@ -130,6 +145,25 @@ body.menu #menu{display:block}
       <svg id="isl" viewBox="0 0 1000 760" tabindex="0" role="group" data-t-aria="islAria"></svg>
       <div id="areaName"></div>
     </div>
+  </div>
+  <div id="about">
+    <article lang="en">
+      <h2>Oʻahu GeoGuessr game</h2>
+      <p>Oahu Guessr is a free GeoGuessr-style game that only uses Oʻahu, Hawaiʻi. You are dropped into Google Street View somewhere on the island — Waikīkī, Honolulu, Kailua, the North Shore, Kapolei and more — and you pin where you think you are.</p>
+      <h3>How to play</h3>
+      <ul><li>Look around the scene for clues: mountains, the ocean, plants, signs and houses.</li><li>Click the map to place your pin, then press GUESS.</li><li>The closer you are, the more points you get (up to 5,000 per round, 25,000 total).</li></ul>
+      <h3>Features</h3>
+      <ul><li>Random locations every game, no sign-up</li><li>Rules: No move, Moving, or NMPZ; optional time limits</li><li>Play the whole island or one area (Honolulu, Windward, North Shore, West &amp; Central)</li><li>Online ranking and works on phones</li></ul>
+    </article>
+    <article lang="ja">
+      <h2>オアフ島ジオゲッサー</h2>
+      <p>オアフ・ゲッサー（Oahu Guessr）は、ハワイ・オアフ島だけを舞台にした無料のジオゲッサー風ゲームです。ワイキキ、ホノルル、カイルア、ノースショア、カポレイなど、島のどこかのストリートビューに飛ばされるので、景色を手がかりに地図で場所を当てます。</p>
+      <h3>遊び方</h3>
+      <ul><li>山・海・植物・看板・家並みなどをヒントに、周りを見回します。</li><li>地図をクリックしてピンを置き、GUESSを押します。</li><li>正解に近いほど高得点（1ラウンド最大5,000点、合計25,000点）。</li></ul>
+      <h3>特徴</h3>
+      <ul><li>毎回ランダム出題・登録不要</li><li>ルールは「見回しOK」「移動OK」「NMPZ」、制限時間も選べます</li><li>島全体のほか、ホノルル・東海岸・ノースショア・西部と中央のエリア別に遊べます</li><li>オンラインランキング・スマホ対応</li></ul>
+    </article>
+    <footer>Street View imagery and map data © Google. This is a fan-made game and is not affiliated with GeoGuessr.</footer>
   </div>
 </section>
 
