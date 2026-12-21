@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2324">
 <title>Oahu Guessr</title>
 <meta name="description" content="A free GeoGuessr-style game set only on Oʻahu, Hawaiʻi. Get dropped into Street View and pin where you are. オアフ島限定のジオゲッサー風ゲーム。">
 <meta property="og:title" content="Oahu Guessr">
@@ -17,7 +18,7 @@
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--sand);font:16px/1.5 "Zen Maru Gothic",system-ui,sans-serif}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 button:disabled{cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -81,6 +82,17 @@ body.menu #menu{display:block}
 #langSw button{min-height:36px;padding:0 14px;border-radius:999px;font-weight:700;font-size:14px;opacity:.75}
 #langSw button[aria-pressed=true]{background:var(--sand);color:var(--ink);opacity:1}
 @media(max-width:900px){#menu .wrap{grid-template-columns:1fr}.island{order:-1;max-width:520px}#go{width:100%}}
+@media(max-width:700px){
+ #menu .wrap{padding:calc(64px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));gap:8px;align-items:start}
+ #langSw{top:calc(12px + env(safe-area-inset-top));right:12px}
+ .island{margin:0 auto;width:100%;max-width:320px}
+ #areaName{font-size:28px;text-align:center}
+ .logo{font-size:64px}
+ .tag{font-size:15px;margin:10px 0 18px}
+ #go{min-height:64px;font-size:34px}
+ .group{margin-top:18px}
+ .seg button{min-height:44px;padding:0 12px;font-size:14px}
+}
 </style>
 <section id="menu" aria-label="Menu">
   <div id="langSw" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ja">日本語</button></div>
@@ -152,7 +164,7 @@ body.menu #mapbox{display:none}
 body.res #mapbox{inset:0;width:auto;transition:none}
 body.res #map{height:100%;border:0;border-radius:0;transition:none}
 
-#busy{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(8,26,27,.72)}
+#busy{position:fixed;inset:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);z-index:80;display:none;place-items:center;background:rgba(8,26,27,.72)}
 #busy.on{display:grid}
 .load{display:flex;flex-direction:column;align-items:center;gap:16px;font:400 28px/1 var(--disp);letter-spacing:.04em}
 .load i{width:56px;height:56px;border-radius:50%;border:6px solid rgba(246,237,220,.2);border-top-color:var(--coral);animation:spin .8s linear infinite}
@@ -162,14 +174,28 @@ body.res #map{height:100%;border:0;border-radius:0;transition:none}
 .pin.g{background:var(--coral)}.pin.a{background:var(--sea)}
 .pin span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 13px/1 var(--disp);color:#fff}
 
+#mapFab,#sheetHead{display:none!important}
 @media(max-width:700px){
  #brand{display:none}
- #status{left:12px;right:12px;justify-content:space-around}
- #status>div{flex:1;padding:6px 8px}
- #mapbox,body.play #mapbox:hover,body.play #mapbox.pinned{width:calc(100vw - 24px);right:12px;bottom:12px}
- #map,body.play #mapbox:hover #map,body.play #mapbox.pinned #map{height:36vh}
+ #status{top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;justify-content:space-around;border-radius:14px}
+ #status>div{flex:1;padding:6px 4px}
+ #status .k{font-size:10px}
+ #status .v{font-size:22px}
+ #tools{top:calc(84px + env(safe-area-inset-top));bottom:auto;left:10px}
+ .round{width:46px;height:46px}
  #mapTools{display:none!important}
- #tools{top:92px;bottom:auto;left:12px}
+ /* map is a bottom sheet opened from a floating button */
+ body.play #mapFab{display:flex!important;position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:35;width:72px;height:72px;border-radius:50%;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,var(--coral2),var(--coral));color:#fff;box-shadow:0 5px 0 #b8362c,0 12px 26px rgba(0,0,0,.45);font:400 15px/1 var(--disp);letter-spacing:.04em}
+ #mapFab i{position:absolute;top:6px;right:6px;width:14px;height:14px;border-radius:50%;background:var(--sun);border:2px solid #fff;display:none}
+ #mapFab.has i{display:block}
+ body.play #mapbox{display:none}
+ body.play.mapOpen #mapbox{display:flex;left:0;right:0;bottom:0;top:auto;width:auto;height:min(82dvh,82vh);padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--deep2);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.5);gap:8px;transition:none}
+ body.play.mapOpen #map{flex:1;height:auto;border-radius:14px;border-width:2px;transition:none}
+ body.play.mapOpen #mapFab{display:none!important}
+ body.play.mapOpen #sheetHead{display:flex!important;align-items:center;justify-content:space-between;padding:0 4px}
+ #sheetHead span{font:700 14px/1 "Zen Maru Gothic",sans-serif;opacity:.8}
+ #mapClose{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(246,237,220,.1)}
+ body.play.mapOpen #guess{min-height:54px}
 }
 </style>
 <div id="brand" class="play-only" aria-hidden="true">OAHU<b>GUESSR</b></div>
@@ -184,7 +210,13 @@ body.res #map{height:100%;border:0;border-radius:0;transition:none}
     <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
   </button>
 </div>
+<button id="mapFab" class="play-only" type="button" data-t-aria="openMap">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+  <span>MAP</span><i></i>
+</button>
 <div id="mapbox">
+  <div id="sheetHead"><span data-t="sheetTitle"></span><button id="mapClose" type="button" data-t-aria="closeMap">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div id="mapTools">
     <button id="pinBtn" type="button" aria-pressed="false" data-t-title="pin" data-t-aria="pin">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 14v7"/></svg>
@@ -216,6 +248,13 @@ body.res #map{height:100%;border:0;border-radius:0;transition:none}
 #lbList .sc{font:400 26px/1 var(--disp);color:#fff}
 #lbMsg{padding:18px 6px;opacity:.8}
 #lb .note{font-size:12px;opacity:.6;margin-top:12px}
+@media(max-width:700px){
+ #lb{padding:calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))}
+ #lb .panel{padding:16px;border-radius:18px;max-height:100%}
+ #lb h2{font-size:32px}
+ #lbList li{grid-template-columns:34px minmax(0,1fr) auto;padding:9px 4px}
+ #lbList .sc{font-size:22px}
+}
 .rkform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .rkform input{flex:1 1 180px;min-height:46px;border-radius:12px;border:1px solid rgba(246,237,220,.3);background:rgba(0,0,0,.3);padding:0 12px;font-size:16px}
 .rkmsg{font-size:14px}
@@ -250,6 +289,17 @@ body.res #map{height:100%;border:0;border-radius:0;transition:none}
 #card td:last-child{text-align:right;font:400 20px/1 var(--disp)}
 #card .rank{font:400 26px/1.1 var(--disp);color:#fff}
 #card .btns{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){
+ #card{bottom:calc(8px + env(safe-area-inset-bottom));width:calc(100vw - 16px);padding:16px 16px;border-radius:18px;gap:10px;max-height:min(72dvh,72vh)}
+ #card .pts{font-size:46px}
+ #card .pts small{font-size:18px}
+ #card .dist b{font-size:22px}
+ #card .cta{min-height:50px;font-size:22px;padding:0 24px}
+ #card .row>.cta,#card .btns .cta{flex:1}
+ #card table{font-size:13px}
+ #card td:last-child{font-size:18px}
+ #card .rank{font-size:20px}
+}
 </style>
 <div id="card" class="res-only" role="dialog" aria-live="polite"></div>
 <div id="busy" role="status"><div class="load"><i></i><span id="busyText">LOADING</span></div></div>
@@ -300,7 +350,7 @@ const I18N={
   k_first:'Enter and save an API key first.',k_bad:'The API key is invalid, or the Maps JavaScript API is not enabled. Fix it, save, then reload the page.',
   k_load:'Could not load Google Maps. Check your key and connection.',k_limit:'Today\'s play limit has been reached. Please come back tomorrow!',k_down:'The game is temporarily unavailable. Please try again later.',k_nofind:'Could not find a location. Check your connection and try again.',
   timeUp:'Time\'s up',toAnswer:'from the answer',viewGM:'Open in Google Maps',pb:'New personal best!',menu:'Menu',
-  rk_close:'Close',rk_name:'Your name',rk_submit:'Submit score',rk_sending:'Submitting…',rk_done:'You placed',rk_view:'View ranking',rk_err:'Could not submit. Please try again later.',rk_loaderr:'Could not load the ranking.',rk_empty:'No scores yet. Be the first!',rk_loading:'Loading…',rk_note:'Top 20 per area and rule. Scores are submitted by players.',rk_needname:'Enter a name (up to 16 characters).',rk_th:'',
+  openMap:'Open map',closeMap:'Close map',sheetTitle:'Tap the map to place your pin',rk_close:'Close',rk_name:'Your name',rk_submit:'Submit score',rk_sending:'Submitting…',rk_done:'You placed',rk_view:'View ranking',rk_err:'Could not submit. Please try again later.',rk_loaderr:'Could not load the ranking.',rk_empty:'No scores yet. Be the first!',rk_loading:'Loading…',rk_note:'Top 20 per area and rule. Scores are submitted by players.',rk_needname:'Enter a name (up to 16 characters).',rk_th:'',
   r5:'LOCAL — you live here, right?',r4:'KAMAʻĀINA — you know this island',r3:'REPEATER — a seasoned visitor',r2:'TOURIST — room to grow',r1:'MALIHINI — welcome to Oʻahu'},
  ja:{title:'オアフ・ゲッサー',tag:'オアフ島のどこかに飛ばされます。景色だけを頼りに、地図で場所を当ててください。出題は毎回ランダム、全5ラウンド。',
   rules:'ルール',timeLimit:'制限時間',keyBtn:'APIキー設定',keyLabel:'Google Maps APIキー',save:'保存',
@@ -314,7 +364,7 @@ const I18N={
   k_first:'先にAPIキーを入力して保存してください。',k_bad:'APIキーが無効か、Maps JavaScript APIが有効になっていません。キーと設定を直して保存したら、ページを再読み込みしてください。',
   k_load:'Google Mapsを読み込めませんでした。キーとネット接続を確認してください。',k_limit:'本日の利用上限に達しました。また明日遊んでください！',k_down:'現在このゲームは一時的に遊べません。時間をおいてお試しください。',k_nofind:'地点が見つかりませんでした。通信状況を確認して、もう一度お試しください。',
   timeUp:'時間切れ',toAnswer:'正解まで',viewGM:'Googleマップで見る',pb:'自己ベスト更新！',menu:'メニューへ',
-  rk_close:'閉じる',rk_name:'名前',rk_submit:'ランキングに登録',rk_sending:'登録中…',rk_done:'順位',rk_view:'ランキングを見る',rk_err:'登録できませんでした。時間をおいてお試しください。',rk_loaderr:'ランキングを読み込めませんでした。',rk_empty:'まだ記録がありません。一番乗りを狙おう！',rk_loading:'読み込み中…',rk_note:'エリア×ルールごとの上位20件。スコアはプレイヤーの自己申告です。',rk_needname:'名前を入力してください（16文字まで）。',rk_th:'位',
+  openMap:'地図を開く',closeMap:'地図を閉じる',sheetTitle:'地図をタップしてピンを置く',rk_close:'閉じる',rk_name:'名前',rk_submit:'ランキングに登録',rk_sending:'登録中…',rk_done:'順位',rk_view:'ランキングを見る',rk_err:'登録できませんでした。時間をおいてお試しください。',rk_loaderr:'ランキングを読み込めませんでした。',rk_empty:'まだ記録がありません。一番乗りを狙おう！',rk_loading:'読み込み中…',rk_note:'エリア×ルールごとの上位20件。スコアはプレイヤーの自己申告です。',rk_needname:'名前を入力してください（16文字まで）。',rk_th:'位',
   r5:'LOCAL — 住んでる人の精度',r4:'KAMAʻĀINA — かなりの通',r3:'REPEATER — 旅行リピーター級',r2:'TOURIST — 伸びしろあり',r1:'MALIHINI — ここから覚えよう'}
 };
 let lang=(()=>{try{return localStorage.getItem('oahuLang')||'en'}catch(e){return 'en'}})();
@@ -484,10 +534,17 @@ function initMap(){
     if(!cur||!B.classList.contains('play'))return;
     cur.guess=[e.latLng.lat(),e.latLng.lng()];
     if(guessPin)guessPin.setPos(cur.guess);else{guessPin=new Pin(cur.guess,'g');guessPin.setMap(map)}
-    $('guess').disabled=false;$('guess').textContent='GUESS';
+    $('guess').disabled=false;$('guess').textContent='GUESS';$('mapFab').classList.add('has');
   });
 }
 function clearOverlays(){overlays.forEach(o=>o.setMap(null));overlays=[];if(guessPin){guessPin.setMap(null);guessPin=null}}
+
+/* ---------- mobile map sheet ---------- */
+const isPhone=()=>matchMedia('(max-width:700px)').matches;
+function openSheet(){B.classList.add('mapOpen');if(map&&cur&&!cur.guess)setTimeout(()=>map.fitBounds(OAHU_BOUNDS(),0),60)}
+const closeSheet=()=>B.classList.remove('mapOpen');
+$('mapFab').addEventListener('click',openSheet);
+$('mapClose').addEventListener('click',closeSheet);
 
 /* ---------- game ---------- */
 let rounds=[],cur=null,next=null,timerId=null,left=0,total=0,gameId=0;
@@ -498,19 +555,20 @@ async function startGame(){
   busy(true,'LOADING');
   try{await loadMaps()}catch(e){busy(false);openKey(true);keyMsg(EMBED_KEY?'k_down':'k_load',true);return}
   const fresh=!map;
-  mode('play');   // 地図を見える状態にしてから読み込む（非表示だと読み込み完了を検知できない）
+  mode('play');B.classList.add('mapOpen');   // 地図を見える状態にしてから読み込む（非表示だと読み込み完了を検知できない）
   initMap();
   if(fresh){
     // 地図が正常に表示されたときだけストリートビューを作る（上限到達時は作らない＝課金されない）
     const ok=await new Promise(res=>{const tm=setTimeout(()=>res(false),10000);google.maps.event.addListenerOnce(map,'tilesloaded',()=>{clearTimeout(tm);res(true)})});
-    if(!ok){map=null;busy(false);mode('menu');openKey(true);keyMsg(EMBED_KEY?'k_limit':'k_load',true);return}
+    if(!ok){map=null;busy(false);closeSheet();mode('menu');openKey(true);keyMsg(EMBED_KEY?'k_limit':'k_load',true);return}
   }
+  closeSheet();
   initPano();
   gameId++;rounds=[];total=0;next=null;$('hScore').textContent='0';
   B.classList.toggle('nmpz',cfg.move==='nmpz');
   const mv=cfg.move==='move',look=cfg.move!=='nmpz';
   pano.setOptions({disableDefaultUI:false,addressControl:false,fullscreenControl:false,enableCloseButton:false,motionTrackingControl:false,
-    linksControl:mv,clickToGo:mv,keyboardShortcuts:mv,panControl:look,zoomControl:look,scrollwheel:look});
+    linksControl:mv,clickToGo:mv,keyboardShortcuts:mv,panControl:look&&!isPhone(),zoomControl:look&&!isPhone(),scrollwheel:look});
   $('back').hidden=!mv;
   nextRound();
 }
@@ -529,6 +587,7 @@ async function nextRound(){
   pano.setPano(loc.pano);pano.setPov({heading:Math.random()*360,pitch:0});pano.setZoom(0);
   $('hRound').textContent=`${rounds.length+1}/${ROUNDS}`;
   $('guess').disabled=true;$('guess').innerHTML=`<small>${esc(t('placePin'))}</small>`;
+  closeSheet();$('mapFab').classList.remove('has');
   mode('play');
   setTimeout(()=>map.fitBounds(OAHU_BOUNDS(),0),80);
   busy(false);
@@ -550,7 +609,7 @@ function submit(){
   const r={ans,guess:cur.guess,d,s,name:cur.loc.name,pano:cur.loc.pano};
   rounds.push(r);cur=null;
   $('hScore').textContent=total.toLocaleString();
-  mode('res');
+  closeSheet();mode('res');
   drawRound(r);fitTo([r]);
   const last=rounds.length>=ROUNDS;
   $('card').innerHTML=`
@@ -610,7 +669,7 @@ function finish(){
 function toMenu(){
   clearInterval(timerId);cur=null;clearOverlays();showBest();window.__paintIsland(null);
   if(pano)pano.setOptions({disableDefaultUI:true,linksControl:false,clickToGo:false,panControl:false,zoomControl:false,scrollwheel:false,keyboardShortcuts:false});
-  mode('menu');
+  closeSheet();mode('menu');
 }
 
 $('go').addEventListener('click',startGame);
