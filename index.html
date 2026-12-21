@@ -95,6 +95,10 @@ body.menu #menu{display:block}
 
       <div class="meta">
         <span id="best"></span>
+        <button id="rkOpen" class="ghost" type="button" hidden>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+          RANKING
+        </button>
         <button id="gear" class="ghost" type="button" aria-expanded="false" aria-controls="keyPanel">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
           <span data-t="keyBtn"></span>
@@ -190,6 +194,44 @@ body.res #map{height:100%;border:0;border-radius:0;transition:none}
   <button id="guess" class="cta" type="button" disabled></button>
 </div>
 
+<!-- ===== Ranking ===== -->
+<style>
+#lb{position:fixed;inset:0;z-index:90;background:rgba(6,20,21,.82);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+#lb.on{display:grid}
+#lb .panel{width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--deep2);border-radius:22px;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#lb .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#lb h2{font:400 40px/1 var(--disp);margin:0}
+#lb .x{width:44px;height:44px;border-radius:50%;background:rgba(246,237,220,.1);font-size:22px}
+#lb .seg{margin-bottom:10px}
+#lb .seg button{min-height:38px;font-size:13px;padding:0 12px}
+#lbList{list-style:none;margin:8px 0 0;padding:0}
+#lbList li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid rgba(246,237,220,.1)}
+#lbList li.me{background:rgba(255,209,102,.12);border-radius:10px}
+#lbList .n{font:400 24px/1 var(--disp);text-align:center;opacity:.8}
+#lbList li:nth-child(1) .n{color:var(--sun);opacity:1}
+#lbList li:nth-child(2) .n{color:#dfe7e6;opacity:1}
+#lbList li:nth-child(3) .n{color:#e8a27a;opacity:1}
+#lbList .who{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbList .who small{display:block;font-weight:500;opacity:.6;font-size:12px}
+#lbList .sc{font:400 26px/1 var(--disp);color:#fff}
+#lbMsg{padding:18px 6px;opacity:.8}
+#lb .note{font-size:12px;opacity:.6;margin-top:12px}
+.rkform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rkform input{flex:1 1 180px;min-height:46px;border-radius:12px;border:1px solid rgba(246,237,220,.3);background:rgba(0,0,0,.3);padding:0 12px;font-size:16px}
+.rkmsg{font-size:14px}
+.rkmsg b{font:400 24px/1 var(--disp);color:var(--sun)}
+</style>
+<section id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="panel">
+    <div class="head"><h2 id="lbTitle">RANKING</h2><button class="x" id="lbClose" type="button" data-t-aria="rk_close">×</button></div>
+    <div class="seg" id="lbArea"></div>
+    <div class="seg" id="lbMove"></div>
+    <ol id="lbList"></ol>
+    <div id="lbMsg" role="status"></div>
+    <p class="note" data-t="rk_note"></p>
+  </div>
+</section>
+
 <!-- ===== Round result / final ===== -->
 <style>
 #card{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;width:min(760px,calc(100vw - 24px));background:var(--glass);backdrop-filter:blur(8px);border-radius:22px;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.5);flex-direction:column;gap:12px;max-height:calc(100vh - 44px);overflow:auto}
@@ -212,11 +254,13 @@ body.res #map{height:100%;border:0;border-radius:0;transition:none}
 <div id="card" class="res-only" role="dialog" aria-live="polite"></div>
 <div id="busy" role="status"><div class="load"><i></i><span id="busyText">LOADING</span></div></div>
 
+<!-- 公開時の設定（APIキーなど）は config.js に書く。無ければ画面でキーを入力して遊ぶ -->
+<script src="config.js"></script>
 <script>
 {
-/* ▼公開時はここにAPIキーを書く（ウェブサイト制限をかけたキーを使うこと）。空なら画面で入力したキーを使う */
-const EMBED_KEY='AIzaSyBmTyXvFxxHmBjceQS3ePWU3Ator4SxHy4';
-/* ▲ */
+const CONF=window.OAHU_CONFIG||{};
+const EMBED_KEY=CONF.mapsKey||'';          // Google Maps APIキー（ウェブサイト制限をかけたもの）
+const FB_PROJECT=CONF.firebaseProject||''; // ランキング用 FirebaseプロジェクトID（空ならランキング無効）
 
 /* オアフ島の海岸線（OpenStreetMapから簡略化） */
 const OAHU_POLY=[[21.268,-157.696],[21.299,-157.651],[21.309,-157.649],[21.332,-157.693],[21.36,-157.709],[21.38,-157.706],[21.41,-157.741],[21.422,-157.744],[21.426,-157.738],[21.444,-157.737],[21.449,-157.726],[21.459,-157.722],[21.453,-157.743],[21.463,-157.763],[21.457,-157.773],[21.444,-157.777],[21.435,-157.755],[21.428,-157.764],[21.416,-157.766],[21.411,-157.782],[21.418,-157.79],[21.429,-157.792],[21.427,-157.803],[21.455,-157.816],[21.46,-157.841],[21.484,-157.842],[21.487,-157.849],[21.504,-157.852],[21.51,-157.835],[21.531,-157.836],[21.557,-157.852],[21.558,-157.876],[21.573,-157.875],[21.627,-157.921],[21.646,-157.918],[21.648,-157.912],[21.652,-157.927],[21.661,-157.927],[21.669,-157.937],[21.674,-157.933],[21.71,-157.967],[21.707,-158],[21.7,-158.001],[21.698,-158.014],[21.681,-158.038],[21.655,-158.063],[21.64,-158.064],[21.603,-158.107],[21.593,-158.104],[21.589,-158.119],[21.582,-158.119],[21.583,-158.201],[21.575,-158.28],[21.556,-158.249],[21.537,-158.232],[21.482,-158.231],[21.475,-158.22],[21.46,-158.215],[21.458,-158.204],[21.446,-158.19],[21.44,-158.192],[21.428,-158.18],[21.402,-158.177],[21.395,-158.162],[21.369,-158.136],[21.324,-158.123],[21.296,-158.106],[21.316,-157.978],[21.325,-157.97],[21.323,-157.977],[21.329,-157.972],[21.339,-157.975],[21.353,-157.994],[21.357,-158.021],[21.364,-158.022],[21.366,-158.016],[21.373,-158.021],[21.377,-158.011],[21.357,-158],[21.362,-157.988],[21.357,-157.993],[21.351,-157.989],[21.352,-157.981],[21.342,-157.971],[21.366,-157.975],[21.369,-157.986],[21.386,-157.992],[21.388,-157.984],[21.37,-157.97],[21.386,-157.969],[21.388,-157.961],[21.375,-157.941],[21.377,-157.934],[21.367,-157.94],[21.364,-157.935],[21.369,-157.919],[21.362,-157.945],[21.358,-157.949],[21.359,-157.941],[21.35,-157.943],[21.357,-157.954],[21.35,-157.968],[21.331,-157.969],[21.317,-157.959],[21.316,-157.947],[21.304,-157.95],[21.304,-157.907],[21.31,-157.907],[21.313,-157.919],[21.331,-157.893],[21.314,-157.891],[21.32,-157.882],[21.309,-157.87],[21.314,-157.866],[21.303,-157.864],[21.295,-157.87],[21.29,-157.861],[21.294,-157.857],[21.282,-157.846],[21.275,-157.826],[21.256,-157.814],[21.255,-157.792],[21.275,-157.765],[21.285,-157.719],[21.278,-157.709],[21.26,-157.71],[21.263,-157.692],[21.268,-157.696]];
@@ -256,6 +300,7 @@ const I18N={
   k_first:'Enter and save an API key first.',k_bad:'The API key is invalid, or the Maps JavaScript API is not enabled. Fix it, save, then reload the page.',
   k_load:'Could not load Google Maps. Check your key and connection.',k_limit:'Today\'s play limit has been reached. Please come back tomorrow!',k_down:'The game is temporarily unavailable. Please try again later.',k_nofind:'Could not find a location. Check your connection and try again.',
   timeUp:'Time\'s up',toAnswer:'from the answer',viewGM:'Open in Google Maps',pb:'New personal best!',menu:'Menu',
+  rk_close:'Close',rk_name:'Your name',rk_submit:'Submit score',rk_sending:'Submitting…',rk_done:'You placed',rk_view:'View ranking',rk_err:'Could not submit. Please try again later.',rk_loaderr:'Could not load the ranking.',rk_empty:'No scores yet. Be the first!',rk_loading:'Loading…',rk_note:'Top 20 per area and rule. Scores are submitted by players.',rk_needname:'Enter a name (up to 16 characters).',rk_th:'',
   r5:'LOCAL — you live here, right?',r4:'KAMAʻĀINA — you know this island',r3:'REPEATER — a seasoned visitor',r2:'TOURIST — room to grow',r1:'MALIHINI — welcome to Oʻahu'},
  ja:{title:'オアフ・ゲッサー',tag:'オアフ島のどこかに飛ばされます。景色だけを頼りに、地図で場所を当ててください。出題は毎回ランダム、全5ラウンド。',
   rules:'ルール',timeLimit:'制限時間',keyBtn:'APIキー設定',keyLabel:'Google Maps APIキー',save:'保存',
@@ -269,6 +314,7 @@ const I18N={
   k_first:'先にAPIキーを入力して保存してください。',k_bad:'APIキーが無効か、Maps JavaScript APIが有効になっていません。キーと設定を直して保存したら、ページを再読み込みしてください。',
   k_load:'Google Mapsを読み込めませんでした。キーとネット接続を確認してください。',k_limit:'本日の利用上限に達しました。また明日遊んでください！',k_down:'現在このゲームは一時的に遊べません。時間をおいてお試しください。',k_nofind:'地点が見つかりませんでした。通信状況を確認して、もう一度お試しください。',
   timeUp:'時間切れ',toAnswer:'正解まで',viewGM:'Googleマップで見る',pb:'自己ベスト更新！',menu:'メニューへ',
+  rk_close:'閉じる',rk_name:'名前',rk_submit:'ランキングに登録',rk_sending:'登録中…',rk_done:'順位',rk_view:'ランキングを見る',rk_err:'登録できませんでした。時間をおいてお試しください。',rk_loaderr:'ランキングを読み込めませんでした。',rk_empty:'まだ記録がありません。一番乗りを狙おう！',rk_loading:'読み込み中…',rk_note:'エリア×ルールごとの上位20件。スコアはプレイヤーの自己申告です。',rk_needname:'名前を入力してください（16文字まで）。',rk_th:'位',
   r5:'LOCAL — 住んでる人の精度',r4:'KAMAʻĀINA — かなりの通',r3:'REPEATER — 旅行リピーター級',r2:'TOURIST — 伸びしろあり',r1:'MALIHINI — ここから覚えよう'}
 };
 let lang=(()=>{try{return localStorage.getItem('oahuLang')||'en'}catch(e){return 'en'}})();
@@ -553,11 +599,13 @@ function finish(){
     </div>
     <div class="bar"><i style="width:0"></i></div>
     <table><tbody>${rounds.map((r,i)=>`<tr><td>${i+1}. ${esc(r.name||'—')} <span style="opacity:.7">（${esc(fmtD(r.d))}）</span></td><td>${r.s.toLocaleString()}</td></tr>`).join('')}</tbody></table>
+    ${rankForm()}
     <div class="btns"><button id="again" class="cta" type="button">PLAY AGAIN</button><button id="menuBtn" class="ghost" type="button">${esc(t('menu'))}</button></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=$('card').querySelector('.bar i');if(i)i.style.width=(pct*100)+'%'}));
   fitTo(rounds);
-  $('again').addEventListener('click',startGame);
+  $('again').addEventListener('click',()=>{lastEntry=null;startGame()});
   $('menuBtn').addEventListener('click',toMenu);
+  bindRankForm();
 }
 function toMenu(){
   clearInterval(timerId);cur=null;clearOverlays();showBest();window.__paintIsland(null);
@@ -572,10 +620,81 @@ let pinned=store.get('oahuPin','0')==='1';
 const setPin=v=>{pinned=v;$('mapbox').classList.toggle('pinned',v);$('pinBtn').setAttribute('aria-pressed',v);store.set('oahuPin',v?'1':'0')};
 setPin(pinned);$('pinBtn').addEventListener('click',()=>setPin(!pinned));
 addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT')return;
+  if(e.target.tagName==='INPUT'||$('lb').classList.contains('on'))return;
   if(e.code==='Space'&&cur&&cur.guess&&B.classList.contains('play')){e.preventDefault();submit()}
   else if((e.code==='Enter'||e.code==='Space')&&B.classList.contains('res')&&$('next')){e.preventDefault();nextRound()}
 });
+/* ---------- ranking (Firebase Firestore, REST, no SDK) ---------- */
+const FS=FB_PROJECT?`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FB_PROJECT)}/databases/(default)/documents`:'';
+const lbCol=(a,m)=>`lb_${a}_${m}`;
+const AREA_KEYS=['all','town','windward','north','west'],MOVE_KEYS=['nm','move','nmpz'];
+let lbSel={area:'all',move:'nm'},lastEntry=null;
+const fv=f=>f.integerValue!=null?+f.integerValue:f.stringValue!=null?f.stringValue:f.timestampValue||null;
+async function lbTop(col){
+  const r=await fetch(`${FS}:runQuery`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:col}],orderBy:[{field:{fieldPath:'score'},direction:'DESCENDING'}],limit:20}})});
+  if(!r.ok)throw new Error('read');
+  return (await r.json()).filter(x=>x.document).map(x=>{const f=x.document.fields;return{id:x.document.name.split('/').pop(),name:fv(f.name),score:fv(f.score),time:fv(f.time),at:fv(f.createdAt)}});
+}
+async function lbRank(col,score){
+  const r=await fetch(`${FS}:runAggregationQuery`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:col}],where:{fieldFilter:{field:{fieldPath:'score'},op:'GREATER_THAN',value:{integerValue:String(score)}}}},aggregations:[{alias:'c',count:{}}]}})});
+  if(!r.ok)return null;
+  const j=await r.json();const c=j[0]&&j[0].result&&j[0].result.aggregateFields&&j[0].result.aggregateFields.c;
+  return c?+c.integerValue+1:null;
+}
+async function lbSubmit(name){
+  const col=lbCol(cfg.area,cfg.move),id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2)).replace(/-/g,'');
+  const path=`projects/${FB_PROJECT}/databases/(default)/documents/${col}/${id}`;
+  const body={writes:[{update:{name:path,fields:{name:{stringValue:name},score:{integerValue:String(total)},time:{integerValue:String(cfg.time)},rounds:{arrayValue:{values:rounds.map(r=>({integerValue:String(r.s)}))}}}},currentDocument:{exists:false},updateTransforms:[{fieldPath:'createdAt',setToServerValue:'REQUEST_TIME'}]}]};
+  const r=await fetch(`${FS}:commit`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('write');
+  lastEntry={col,id};
+  return lbRank(col,total);
+}
+function lbSegs(){
+  $('lbArea').innerHTML=AREA_KEYS.map(a=>`<button type="button" data-a="${a}" aria-pressed="${lbSel.area===a}">${AREA_INFO[a]}</button>`).join('');
+  $('lbMove').innerHTML=MOVES.map(([v,k,i])=>`<button type="button" data-m="${v}" aria-pressed="${lbSel.move===v}">${i}${t(k)}</button>`).join('');
+}
+async function lbLoad(){
+  lbSegs();$('lbList').innerHTML='';$('lbMsg').textContent=t('rk_loading');
+  try{
+    const rows=await lbTop(lbCol(lbSel.area,lbSel.move));
+    $('lbMsg').textContent=rows.length?'':t('rk_empty');
+    $('lbList').innerHTML=rows.map((r,i)=>{
+      const me=lastEntry&&lastEntry.col===lbCol(lbSel.area,lbSel.move)&&lastEntry.id===r.id;
+      const d=r.at?new Date(r.at).toLocaleDateString(lang==='ja'?'ja-JP':'en-US'):'';
+      const tm=r.time?(lang==='ja'?` · 制限${r.time}秒`:` · ${r.time}s limit`):'';
+      return `<li class="${me?'me':''}"><span class="n">${i+1}</span><span class="who">${esc(r.name)}<small>${esc(d+tm)}</small></span><span class="sc">${Number(r.score).toLocaleString()}</span></li>`;
+    }).join('');
+  }catch(e){$('lbMsg').textContent=t('rk_loaderr')}
+}
+function lbOpen(a,m){lbSel={area:a||cfg.area,move:m||cfg.move};$('lb').classList.add('on');lbLoad();$('lbClose').focus()}
+const lbClose=()=>$('lb').classList.remove('on');
+$('lbClose').addEventListener('click',lbClose);
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
+$('lbArea').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lbSel.area=b.dataset.a;lbLoad()}});
+$('lbMove').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lbSel.move=b.dataset.m;lbLoad()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')lbClose()});
+if(FS){$('rkOpen').hidden=false;$('rkOpen').addEventListener('click',()=>lbOpen())}
+function rankForm(){
+  if(!FS)return '';
+  return `<div class="rkform" id="rkBox"><input id="nameIn" maxlength="16" autocomplete="nickname" aria-label="${esc(t('rk_name'))}" placeholder="${esc(t('rk_name'))}" value="${esc(store.get('oahuName',''))}"><button id="rkSend" class="ghost" type="button">${esc(t('rk_submit'))}</button></div><div class="rkmsg" id="rkMsg" role="status"></div>`;
+}
+function bindRankForm(){
+  if(!FS)return;
+  $('rkSend').addEventListener('click',async()=>{
+    const name=$('nameIn').value.trim();
+    if(!name||name.length>16){$('rkMsg').textContent=t('rk_needname');return}
+    store.set('oahuName',name);
+    $('rkSend').disabled=true;$('nameIn').disabled=true;$('rkMsg').textContent=t('rk_sending');
+    try{
+      const pos=await lbSubmit(name);
+      $('rkBox').hidden=true;
+      $('rkMsg').innerHTML=`${pos?(lang==='ja'?`${esc(t('rk_done'))} <b>${pos}</b>${esc(t('rk_th'))} · `:`${esc(t('rk_done'))} <b>#${pos}</b> · `):''}<a href="#" id="rkView">${esc(t('rk_view'))}</a>`;
+      $('rkView').addEventListener('click',e=>{e.preventDefault();lbOpen()});
+    }catch(e){$('rkSend').disabled=false;$('nameIn').disabled=false;$('rkMsg').textContent=t('rk_err')}
+  });
+}
+
 function applyLang(){
   document.documentElement.lang=lang;document.title=t('title');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -584,6 +703,7 @@ function applyLang(){
   document.querySelectorAll('#langSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   redraws.forEach(f=>f());window.__paintIsland(null);showBest();keyMsg(...lastMsg);
   if($('guess').disabled)$('guess').innerHTML=`<small>${esc(t('placePin'))}</small>`;
+  if($('lb').classList.contains('on'))lbLoad();
 }
 $('langSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;store.set('oahuLang',lang);applyLang()});
 applyLang();
